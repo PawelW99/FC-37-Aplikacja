@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Nieruchomości</title>
+    <!-- Dołączamy style Spectre.CSS tak jak w przykładzie -->
+    <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre-exp.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre-icons.min.css">
+
+    <style>
+        body { margin: 25px; padding: 25px; }
+    </style>
+</head>
+<body>
+
+<h1>Baza Nieruchomości</h1>
+
+<!-- Tabela wyświetlająca dane -->
+<table class="table table-striped table-hover">
+    <thead>
+        <tr class="active">
+            <th>Adres</th>
+            <th>Miasto</th>
+            <th>Cena (PLN)</th>
+            <th>Metraż (m²)</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for prop in property_list %}
+    <tr>
+        <td>{{ prop.address }}</td>
+        <td>{{ prop.city }}</td>
+        <td>{{ prop.price }}</td>
+        <td>{{ prop.sq_meters }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<br><br>
+
+<!-- Formularz dodawania -->
+<h3>Dodaj nową nieruchomość</h3>
+
+<div class="columns">
+    <div class="column col-6 col-xs-12">
+        <div class="form-group">
+            <form action="/add_property" method="POST">
+                <label class="form-label" for="form_address">Adres</label>
+                <input class="form-input" type="text" id="form_address" name="form_address" placeholder="np. ul. Kwiatowa 5" required><br>
+
+                <label class="form-label" for="form_city">Miasto</label>
+                <input class="form-input" type="text" id="form_city" name="form_city" placeholder="np. Warszawa" required><br>
+
+                <label class="form-label" for="form_price">Cena</label>
+                <input class="form-input" type="number" id="form_price" name="form_price" placeholder="np. 500000" required><br>
+
+                <label class="form-label" for="form_sq_meters">Metraż (m²)</label>
+                <input class="form-input" type="number" id="form_sq_meters" name="form_sq_meters" placeholder="np. 45" required><br>
+
+                <button class="btn btn-primary" type="submit">Dodaj do bazy</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<br>
+<h4>Liczba ofert w bazie: {{ size }}</h4>
+
+</body>
+</html>
